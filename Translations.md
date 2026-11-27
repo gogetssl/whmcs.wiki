@@ -1,6 +1,10 @@
 # Translations
 
-The module follows the language of the person who sees it: clients get the client area and e-mails in their WHMCS language, administrators get the admin pages in their admin language. Where the module has no translation, English is shown. This page lists the languages included, explains which files hold which texts, and how to change a text or add a language without losing it on the next update.
+Clients trust a certificate order more when the pages and e-mails are in their own language. The module follows the language of the person who sees it: clients get the client area and e-mails in their WHMCS language, administrators get the admin pages in their admin language. Where the module has no translation, English is shown.
+
+This page lists the languages included, explains which files hold which texts, and how to change a text or add a language without losing it on the next update.
+
+> **Tip** - Translate the e-mails and the Issued SSL message first: they reach every client. The client area pages are already translated into six languages.
 
 ## Languages included
 
@@ -42,5 +46,10 @@ Translations in the overrides folders survive updates. When a new version adds t
 ## Texts you translate in the admin area
 
 - **E-mails**: on the Emails page, open an e-mail, **Add language**, translate subject and text, save.
-- **Issued SSL Message** per brand and language: in [Settings > SSL Certificates > Client Messages](Settings#client-messages), choose the brand and the language. Languages without a built-in translation show the English text for you to translate.
+- **Issued SSL Message** per brand and language: in [Settings > SSL Certificates](Settings-SSL-Certificates) (Client Messages), choose the brand and the language. Languages without a built-in translation show the English text for you to translate.
 - **Processing Guide**, agreement texts and the price change e-mail are one text for all languages; write them in the language of most of your clients, or keep them short.
+
+## Related pages
+
+- [Customization](Customization)
+- [Email Templates](Email-Templates)

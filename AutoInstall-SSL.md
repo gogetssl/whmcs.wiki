@@ -1,14 +1,33 @@
 # AutoInstall SSL (cPanel)
 
-AutoInstall lets a client get a certificate on their cPanel hosting without touching a CSR, a validation file or the SSL/TLS page of cPanel. When the client chooses **Autoinstall (via cPanel)** during setup, the module creates the key and CSR, puts the validation file or DNS record into the client's cPanel account, waits for the certificate, installs it, and later reissues and renews it automatically. This page explains what it needs, how it works, and how to follow it on the **Automation Queue** page.
+AutoInstall lets a client get a certificate on their cPanel hosting without touching a CSR, a validation file or the SSL/TLS page of cPanel. When the client chooses **Autoinstall (via cPanel)** during setup, the module creates the key and CSR, puts the validation file or DNS record into the client's cPanel account, waits for the certificate, installs it, and later reissues and renews it automatically.
 
-> AutoInstall here means installing **certificate orders** on cPanel through WHMCS. It is different from the **Plan + Automate** subscriptions, which use GoGetSSL's own AutoInstall SSL agent; see [ACME and Plan + Automate](ACME-and-Plan-Automate).
+> **Tip** - AutoInstall here means installing **certificate orders** on cPanel through WHMCS. It is different from the **Plan + Automate** subscriptions, which use GoGetSSL's own AutoInstall SSL agent; see [ACME and Plan + Automate](ACME-and-Plan-Automate).
+
+## When to offer it
+
+AutoInstall pays off whenever your clients host with you on cPanel:
+
+- **Fewer tickets** - no "where is my CSR", "where do I upload the file", "how do I install this" questions.
+- **No missed reissues** - in multi-year orders the next certificate is reissued and installed automatically before the old one expires.
+- **Renewals install themselves** - after a paid renewal the new certificate is validated and installed without the client.
+
+It is not available for clients hosted elsewhere, for domains that are not on one of their cPanel accounts with you, or for Public IP certificates. Those clients use manual enrollment, and can still use **Install on server** later if the domain is on a cPanel account with you.
+
+## Recommended setup
+
+| Setting ([Settings > Automated SSL](Settings-Automated-SSL)) | Recommended | Why |
+|-----|-----|-----|
+| Allow cPanel servers with a self-signed certificate | **Off** (the default) | Fix the WHM hostname certificate instead; the setting is about your WHM servers, not your clients' sites. |
+| Auto Reissue Days Before Expiration | **7** (the default) to 10 | Enough time for validation and a retry before the old certificate expires. |
+| Wildcard DNS Validation Timeout | **65 minutes** (the default) | After that the module switches a stuck wildcard to e-mail validation. |
+| AutoInstall Report E-mail | **On** (the default) | One daily e-mail with what was installed and what failed. |
 
 ## What it needs
 
 - The client has an active hosting service with you on a **cPanel/WHM server** that is set up in WHMCS (**System Settings > Servers**) with an API token or password.
 - The domain to secure is a domain of that cPanel account.
-- WHMCS can reach the WHM API of the server. By default the server's own WHM certificate must be valid for its host name. A server with a self-signed or expired certificate, or added to WHMCS by IP address, fails with a certificate error unless you turn on **Allow cPanel servers with a self-signed certificate** in [Settings > Automated SSL](Settings#autoinstall-cpanel). That setting is about your WHM servers, not about your clients' websites.
+- WHMCS can reach the WHM API of the server. By default the server's own WHM certificate must be valid for its host name. A server with a self-signed or expired certificate, or added to WHMCS by IP address, fails with a certificate error unless you turn on **Allow cPanel servers with a self-signed certificate** in [Settings > Automated SSL](Settings-Automated-SSL).
 
 ## How the client uses it
 
@@ -66,12 +85,12 @@ With **AutoInstall Report E-mail** on (default), the administrators get a daily 
 
 On the [admin service tab](Admin-Service-Tab), **Install Target** is the domain the certificate is installed on. Changing it for an AutoInstall service queues the installation again.
 
-## Common problems
+## When something goes wrong
 
-| Problem | Cause and fix |
-|---------|---------------|
-| "The domain ... was not found in any of your cPanel accounts" | The domain is not on an active cPanel service of this client in WHMCS. Add it in cPanel and refresh the list, or use manual enrollment. |
-| Certificate error when connecting to the server | The WHM server certificate is self-signed, expired, or the server is added by IP. Fix the server certificate (recommended) or allow self-signed servers in Settings. |
-| Task in Error after 5 attempts | Read the Message; fix; **Reset Task**. |
-| Wildcard switched to e-mail | The DNS zone in cPanel is not the authoritative one. The client approves by e-mail. |
-| Automatic installation disabled | The client reissued with their own CSR. They install manually, or reissue again keeping the automatic installation. |
+Domain not found, certificate errors when connecting to WHM, tasks in Error, wildcards switched to e-mail, automatic installation turned off: see [Troubleshooting: AutoInstall and Updates](Troubleshooting-AutoInstall-and-Updates#autoinstall).
+
+## Related pages
+
+- [Issue, Install and Reissue](Issue-Install-Reissue)
+- [Settings > Automated SSL](Settings-Automated-SSL)
+- [Domain Validation](Domain-Validation)

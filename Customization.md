@@ -1,14 +1,18 @@
 # Customization
 
-You can change the module's texts, the admin templates and styles, the client e-mails and messages, and react to new orders from your own code. Make every change in the places listed here: the `overrides` folders and the settings are never touched by a [module update](Updating-the-Module), while changes to the module's own files are replaced by the next update (the Module update page warns about "files changed by hand").
+Most resellers want the module to speak in their own voice: their wording in the client area, their branding in e-mails, maybe a tweak to an admin page, or a ticket opened automatically when an order is placed. You can do all of this without losing it on the next update, as long as you make the change in the right place.
+
+The rule is simple: the `overrides` folders and the settings are never touched by a [module update](Updating-the-Module), while changes to the module's own files are replaced by the next update (the Module update page warns about "files changed by hand").
+
+> **Tip** - Start with the settings and the Emails page: most "I want to change this text" requests are solved there without touching a file.
 
 ## What to change where
 
 | You want to change | Where |
 |--------------------|-------|
 | E-mails to clients | The [Emails](Email-Templates) page. |
-| The message shown while validating / after issue | [Settings > SSL Certificates > Client Messages](Settings#client-messages), or per product on the [Products](Products#how-to-edit-a-product) page. |
-| Subscriber agreement links and texts | [Settings > SSL Certificates > Ordering And Agreement](Settings#ordering-and-agreement). |
+| The message shown while validating / after issue | [Settings > SSL Certificates](Settings-SSL-Certificates) (Client Messages), or per product on the [Products](Products) page. |
+| Subscriber agreement links and texts | [Settings > SSL Certificates](Settings-SSL-Certificates) (Ordering And Agreement). |
 | Client area texts | `modules/servers/GGSModule/langs/overrides/<language>.php` |
 | Admin service tab and module button texts | `modules/servers/GGSModule/langs/admin/overrides/<language>.php` |
 | Admin page texts of the addon | `modules/addons/GGSModule/overrides/langs/<language>.php` |
@@ -93,3 +97,9 @@ The module also uses the usual WHMCS hooks for its own work (invoice paid, cart 
 ## E-mails through WHMCS
 
 Because the module's e-mails are WHMCS e-mail templates ("GoGetSSL Module - ..."), WHMCS e-mail hooks such as `EmailPreSend` see them too, with the template name in `messagename`.
+
+## Related pages
+
+- [Translations](Translations)
+- [Email Templates](Email-Templates)
+- [Updating the Module](Updating-the-Module)

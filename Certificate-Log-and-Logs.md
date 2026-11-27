@@ -1,6 +1,13 @@
 # Certificate Log and Logs
 
-The module keeps two logs of its own and can write to two logs of WHMCS. The **Certificate Log** is the readable history of each certificate order: what happened, step by step. The **Logs** page is the technical log: cron results, errors and the requests sent to GoGetSSL with their answers. When something goes wrong with an order, start with the Certificate Log, then go to the Logs page for the technical detail. What each log records is set in [Settings > Logs](Settings#logs).
+When a client asks "what happened to my certificate?", the logs give you the answer. The module keeps two logs of its own and can write to two logs of WHMCS:
+
+- the **Certificate Log** is the readable history of each certificate order: what happened, step by step;
+- the **Logs** page is the technical log: cron results, errors and the requests sent to GoGetSSL with their answers.
+
+> **Tip** - When something goes wrong with an order, start with the Certificate Log, then go to the Logs page for the technical detail. Keep **API requests** on "Failures and changes" (the default) and use **Debug one order** instead of "Everything" when you need more.
+
+What each log records is set in [Settings > Logs](Settings-Logs).
 
 | Log | Where | What it holds |
 |-----|-------|---------------|
@@ -84,3 +91,9 @@ The same choice decides what goes to the WHMCS Module Log. That log is only writ
 2. The Certificate Log entries of the service.
 3. The error entry on the Logs page with **Show Details** (copy the request and response; secrets are already masked).
 4. Or use **Send report** on the [Dashboard](Dashboard#how-to-send-a-report-to-gogetssl-support), which attaches the activity log.
+
+## Related pages
+
+- [Admin Service Tab](Admin-Service-Tab)
+- [Settings > Logs](Settings-Logs)
+- [Troubleshooting](Troubleshooting)

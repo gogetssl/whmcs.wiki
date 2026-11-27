@@ -1,9 +1,11 @@
 # Updating the module
 
-The module checks once a day whether a new release exists and can install it with one click: it downloads the release, verifies its signature and every file, backs up the running version, swaps the module folders, upgrades the database and checks that the new version starts. If it does not start, the previous version is put back by itself. Where the server does not allow an automatic update, the page explains why and you update by hand. Your settings, products and orders are in the database and are kept in both cases.
+Updates bring fixes, new products and changes from the certificate authorities, so it pays to stay current. The module makes this easy: it checks once a day whether a new release exists and can install it with one click: it downloads the release, verifies its signature and every file, backs up the running version, swaps the module folders, upgrades the database and checks that the new version starts. If it does not start, the previous version is put back by itself. Where the server does not allow an automatic update, the page explains why and you update by hand. Your settings, products and orders are in the database and are kept in both cases.
 
 ![Module update page](https://raw.githubusercontent.com/wiki/gogetssl/whmcs/images/module-update.png)
 *Installed and newest version, the release notes, the server checks and the Install button.*
+
+> **Tip** - Read the release notes, install updates when you can watch the result (not right before a weekend), and keep your own changes in the `overrides` folders (see [Customization](Customization)) so an update never removes them.
 
 ## Where to find it
 
@@ -88,3 +90,9 @@ php modules/.ggsmodule-update/recover.php
 ## Upgrading from version 1.x
 
 Versions before 1.4.0 used the folder `ggsmodule` (lowercase). Delete those folders before uploading `GGSModule`, then activate the module under its new name in **System Settings > Addon Modules**; products, settings and credentials are moved over. See [Installation](Installation). Since 2.0.0 the module's admin pages use their own styles and URLs (`mod-page`, `mod-action`): bookmarks of admin pages made before 2.0.0 open the dashboard, and template or CSS changes from earlier versions must be checked against the new names.
+
+## Related pages
+
+- [Troubleshooting: AutoInstall and Updates](Troubleshooting-AutoInstall-and-Updates#updates)
+- [Customization](Customization)
+- [Installation](Installation)

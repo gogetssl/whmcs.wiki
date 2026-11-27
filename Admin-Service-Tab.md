@@ -1,6 +1,19 @@
 # Admin service tab
 
-When you open a service of a GoGetSSL Module product in WHMCS (**Clients > the client > Products/Services**), the module adds its own fields to the service page and its own buttons to the **Module Commands**. From here you see the GoGetSSL order, follow its validation, change validation methods, reissue with a new CSR, resend e-mails, download the certificate and cancel the order, without logging in to your GoGetSSL account.
+When a client writes "my certificate is not working", this is where you look. Open a service of a GoGetSSL Module product in WHMCS (**Clients > the client > Products/Services**): the module adds its own fields to the service page and its own buttons to the **Module Commands**. From here you see the GoGetSSL order, follow its validation, change validation methods, reissue with a new CSR, resend e-mails, download the certificate and cancel the order, without logging in to your GoGetSSL account.
+
+<!-- TODO image: admin-service-tab -->
+
+## How to find out why an order is stuck
+
+Start here, in this order:
+
+1. Click **Sync Certificate** and read the **Vendor Status** and the validation table.
+2. Look at the **CAA Record** notice, if shown.
+3. Open the Certificate Log entries in the tab, or search the service on the [Logs](Certificate-Log-and-Logs) page.
+4. For a deeper look, enable **Debug one order** for this service in [Settings > Logs](Settings-Logs) (see [How to debug one order](Certificate-Log-and-Logs#how-to-debug-one-order)).
+
+More symptoms and fixes: [Troubleshooting: Orders and Validation](Troubleshooting-Orders-and-Validation).
 
 ## Module buttons
 
@@ -13,10 +26,12 @@ The buttons depend on the state of the order.
 | Recheck Validation | Order processing or pending | Asks the certificate authority to check the domain validation again. |
 | Resend Approver Email | Order processing, with e-mail validation | Sends the approval e-mail again. |
 | Resend Certificate | Certificate issued | Sends the "Send Certificate" e-mail with the files to the client again. |
-| Cancel Order | Order not yet cancelled, expired, rejected or revoked | Sends a cancellation request to GoGetSSL. When it is accepted without an error, the service is set to Cancelled, renewal invoices and client actions stop, and stored private keys are removed. |
+| Cancel Order | Order not yet cancelled, expired, rejected or revoked | Sends a cancellation request to GoGetSSL. When it is accepted without an error, the service is set to Cancelled, renewal invoices and client actions stop, and stored private keys are removed. See [Cancellation, Expiry and Revocation](Cancellation-Expiry-Revocation). |
 | Refresh <product> Status | S/MIME, code signing, LEI and similar products, once ordered | Reads the order from GoGetSSL now. |
 
-Suspend, Unsuspend and Terminate are the normal WHMCS commands. **Terminate** also cancels the order at GoGetSSL when **Cancel Vendor Order On Terminate** is on in [Settings > General](Settings#service-lifecycle).
+Suspend, Unsuspend and Terminate are the normal WHMCS commands. **Terminate** also cancels the order at GoGetSSL when **Cancel Vendor Order On Terminate** is on in [Settings > General](Settings-General).
+
+> **Watch out** - Terminate and Cancel Order cannot be undone at GoGetSSL.
 
 ## Fields
 
@@ -32,7 +47,7 @@ Suspend, Unsuspend and Terminate are the normal WHMCS commands. **Terminate** al
 | Email Addresses / Contact | Contacts of the order. |
 | Domain Validation | The validation table, see below. |
 | Downloads | **Certificate (ZIP, all formats)**, **View CRT / CA bundle**, and the **Validation file** for file validation. |
-| Renewal Additional Days | For Sectigo: 0 to 30 days carried over to the renewal order. Empty = the global setting, or the days left on the certificate. |
+| Renewal Additional Days | For Sectigo: 0 to 30 days carried over to the renewal order. Empty = the global setting, or the days left on the certificate. See [Renewals](Renewals). |
 | Reissue | A box for a new CSR. Paste it and click **Save Changes** to reissue the certificate with the current domains and validation methods. |
 | SSL Install Type | Manual or AutoInstall (cPanel). |
 | Install Target | The domain on the client's cPanel account the certificate is installed on (AutoInstall), or the default domain for **Install on server** in the client area. Changing it for an AutoInstall service queues the installation again. |
@@ -59,15 +74,14 @@ See [Domain Validation](Domain-Validation).
 
 To change domains, let the client reissue from the client area, where the SAN fields are available.
 
-## How to find out why an order is stuck
-
-1. Click **Sync Certificate** and read the Vendor Status and the validation table.
-2. Look at the **CAA Record** notice, if shown.
-3. Open the Certificate Log entries in the tab, or search the service on the [Logs](Certificate-Log-and-Logs) page.
-4. For a deeper look, enable **Debug one order** for this service in [Settings > Logs](Settings#debug-one-order).
-
 ## Other product types
 
-S/MIME, code signing, LEI, ACME, Plan + Automate and CodeGuard services show fields of their own on the same tab: the e-mail addresses and their confirmation (S/MIME), the organization and delivery (code signing, including the token initialization code), the LEI number with a link to the GLEIF record, the subscription period and domains, or the licence. See [Other Products](Other-Products).
+S/MIME, code signing, LEI, ACME, Plan + Automate and CodeGuard services show fields of their own on the same tab: the e-mail addresses and their confirmation (S/MIME), the organization and delivery (code signing, including the token initialization code), the LEI number with a link to the GLEIF record, the subscription period and domains, or the licence. See [Other Products](Other-Products) and [ACME and Plan + Automate](ACME-and-Plan-Automate).
 
 A migrated certificate kept as a record shows "Record only": it is never invoiced for a renewal, and module actions are not available.
+
+## Related pages
+
+- [Client Area](Client-Area) - what the client sees for the same service
+- [Certificate Log and Logs](Certificate-Log-and-Logs)
+- [Domain Validation](Domain-Validation)

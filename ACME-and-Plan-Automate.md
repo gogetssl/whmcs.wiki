@@ -1,6 +1,19 @@
 # ACME and Plan + Automate
 
-Besides certificate orders, the module sells two kinds of yearly **subscriptions** ("Automated SSL"). With an **ACME subscription** the client gets an ACME account with EAB keys and uses their own ACME client (for example Certbot) to get and renew certificates for the domains in the subscription. With a **Plan + Automate** subscription the client uses GoGetSSL's AutoInstall SSL agent, which installs and renews the certificate on their server, or switches to their own ACME client. In both cases certificates are issued and renewed inside the subscription period; WHMCS bills the subscription once a year plus any domains the client adds.
+Certificates are getting shorter, and more clients want them renewed and installed by a machine, not by hand. For them the module sells two kinds of yearly **subscriptions** ("Automated SSL"):
+
+- **ACME subscription** - the client gets an ACME account with EAB keys and uses their own ACME client (for example Certbot) to get and renew certificates for the domains in the subscription.
+- **Plan + Automate** - the client uses GoGetSSL's AutoInstall SSL agent, which installs and renews the certificate on their server, or switches to their own ACME client.
+
+In both cases certificates are issued and renewed inside the subscription period; WHMCS bills the subscription once a year plus any domains the client adds.
+
+## Which one to offer?
+
+| Client | Offer |
+|--------|-------|
+| Runs their own servers and knows Certbot or another ACME client | **ACME** |
+| Wants it done for them, any server type the agent supports | **Plan + Automate** |
+| Hosts with you on cPanel | A certificate with [AutoInstall](AutoInstall-SSL) may be simpler |
 
 ## How subscriptions differ from certificate orders
 
@@ -9,13 +22,15 @@ Besides certificate orders, the module sells two kinds of yearly **subscriptions
 | What the client buys | One certificate order for 1 to 3 years | A yearly subscription with a number of domain slots |
 | Who requests certificates | The client through the module (CSR, validation) | The client's ACME client or the AutoInstall SSL agent |
 | Renewal at GoGetSSL | Only after the client pays the renewal | GoGetSSL **renews and charges you on the renewal date by itself** |
-| Renewal settings | [Settings > SSL Certificates](Settings#renewals-standard-billing) | [Settings > Automated SSL](Settings#renewals-subscription-billing) |
+| Renewal settings | [Settings > SSL Certificates (renewals)](Settings-SSL-Renewals) | [Settings > Automated SSL](Settings-Automated-SSL) |
 
-Because GoGetSSL renews subscriptions by itself, the renewal invoice must be paid **before** the renewal date. The module cancels an unpaid subscription the day before it would renew, so you are not charged for a year your client did not pay.
+> **Watch out** - Because GoGetSSL renews subscriptions by itself, the renewal invoice must be paid **before** the renewal date. The module cancels an unpaid subscription the day before it would renew (with **Terminate Unpaid Subscriptions** on, the default), so you are not charged for a year your client did not pay. The full renewal story is on [Renewals](Renewals#subscriptions-acme-and-plan--automate).
 
 ## Products and domain slots
 
 Import ACME and Plan + Automate products on the [Products](Products) page like any other product. Their domains are sold as configurable options: single-domain slots and, where offered, wildcard slots. An ACME order needs at least one slot ("To order this product you must select at least 1 Additional Single domain SAN or Additional Wildcard SAN").
+
+**Prices of added domains**: **"Buy More Domains" Price** in [Settings > Automated SSL](Settings-Automated-SSL) decides what a client pays for slots bought during the period: **Prorated to the next renewal** (the yearly price for the days left; the default) or **Full yearly price**.
 
 ## ACME subscriptions: what the client does
 
@@ -55,23 +70,6 @@ The client clicks **Switch to ACME** or **Switch to AutoInstall SSL**. GoGetSSL 
 
 Plan + Automate also offers **Stop Auto-Renewal** and **Cancel Subscription**, with the same rules as ACME.
 
-## Renewal of subscriptions
-
-Configure it in [Settings > Automated SSL](Settings#renewals-subscription-billing):
-
-1. With **Create Automatic Renewal Invoice** on, the module creates the renewal invoice the set number of days before GoGetSSL renews the subscription (at most 30, default 30), due after the payment term (default 14).
-2. The client pays. The client gets "ACME Subscription Renewal" (paid), and GoGetSSL renews on the renewal date.
-3. If the invoice is still unpaid after its due date and **Terminate Unpaid Subscriptions** is on, the subscription is cancelled at GoGetSSL the day before it renews and the service is terminated.
-4. **Renewal Paid But Still Pending** decides what happens to a payment that has not cleared yet ("Payment Pending"): treat it as unpaid (default) or wait 3 to 30 days. Waiting means GoGetSSL may charge you before the payment clears.
-
-The renewal charges the full yearly price for all domains in use. Unused slots are not carried into the new period.
-
-If GoGetSSL could not charge your account for a renewal (balance or card), the client page says "The subscription renewal is being processed" and the administrators get an activity log entry. No new certificates are issued until it is paid at GoGetSSL. Certificates issued before stay valid.
-
-## Prices of added domains
-
-**"Buy More Domains" Price** in Settings > Automated SSL decides what a client pays for slots bought during the period: **Prorated to the next renewal** (the yearly price for the days left) or **Full yearly price**.
-
 ## Cancellation
 
 When a subscription is cancelled (by the client, by you with **Cancel Order**, or by a termination with **Cancel Vendor Order On Terminate** on), the module sends the cancellation to GoGetSSL. A subscription whose auto-renewal was stopped cannot be cancelled early; it ends on its end date and the module closes the service then. When a subscription is cancelled shortly after it was ordered, the client page may show credit returned to the client's WHMCS account.
@@ -85,3 +83,17 @@ When a subscription is cancelled (by the client, by you with **Cancel Order**, o
 | ACME Subscription Renewal | The renewal invoice was paid. |
 
 See [Email Templates](Email-Templates).
+
+## Common questions
+
+**Where does the client find the EAB keys again?** On the service page of the subscription, with the server URL and the ACME account ID.
+
+**Can the client add domains later?** Yes, into free slots, or by buying more slots (prorated by default).
+
+**What if my GoGetSSL balance is too low on the renewal date?** The renewal waits at GoGetSSL; the client page says it is being processed and no new certificates are issued until it is paid. Keep a balance buffer and the low balance warning on ([Settings > Finance](Settings-Finance)).
+
+## Related pages
+
+- [Renewals](Renewals)
+- [Settings > Automated SSL](Settings-Automated-SSL)
+- [AutoInstall SSL](AutoInstall-SSL)
