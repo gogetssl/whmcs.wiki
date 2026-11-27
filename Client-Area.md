@@ -77,7 +77,8 @@ Below, the **Order validation** block shows:
 
 ### 4. Certificate issued
 
-<!-- TODO image: client-issued -->
+![Certificate issued](https://raw.githubusercontent.com/wiki/gogetssl/whmcs/images/client-issued.png)
+*The issued certificate: validity bar with the next reissue, download button and the actions on the left.*
 
 The page says "Your <product> is issued and ready for installation" (or "issued and installed"). It shows:
 

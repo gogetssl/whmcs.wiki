@@ -2,7 +2,8 @@
 
 When a client writes "my certificate is not working", this is where you look. Open a service of a GoGetSSL Module product in WHMCS (**Clients > the client > Products/Services**): the module adds its own fields to the service page and its own buttons to the **Module Commands**. From here you see the GoGetSSL order, follow its validation, change validation methods, reissue with a new CSR, resend e-mails, download the certificate and cancel the order, without logging in to your GoGetSSL account.
 
-<!-- TODO image: admin-service-tab -->
+![Admin service tab](https://raw.githubusercontent.com/wiki/gogetssl/whmcs/images/admin-service-tab.png)
+*An issued PositiveSSL: GoGetSSL order numbers, vendor status, validity of the certificate and the subscription, downloads and the reissue box.*
 
 ## How to find out why an order is stuck
 
@@ -37,7 +38,7 @@ Suspend, Unsuspend and Terminate are the normal WHMCS commands. **Terminate** al
 
 | Field | What it shows or does |
 |-------|----------------------|
-| Configuration Status | The module's status of the order (Awaiting Configuration, processing, active ...). |
+| Configuration Status | The WHMCS SSL order status: **Awaiting Configuration** until the client submits the details, then **Configuration Submitted**. For SSL certificates it stays **Configuration Submitted** after the certificate is issued, which is normal: look at **Vendor Status** (ACTIVE = issued) and **Validity** to see whether the certificate is out. |
 | GoGetSSL Order / Item ID | The GoGetSSL order number and item ID, when it was ordered and last refreshed. Use these numbers when you contact GoGetSSL support. |
 | Vendor Status | The status at GoGetSSL and the certificate authority ("CA: ..."). A notice explains unusual states, for example "still unpaid at GoGetSSL" (check your balance) or "could not be processed" (contact GoGetSSL support). |
 | Certificate Token | For a certificate bought but not configured yet: the token the client can use in GoGetSSL's plugins. "Not read yet" means the module retries within an hour. |
