@@ -43,7 +43,7 @@ Everything counts from the **end of the order**, the period the client paid for 
 | Renew Order Via Existing Order | Yes | History, due dates and the certificate stay on one service. |
 | Renew With The Same Order Details | Yes | Paid renewals are placed at once, with no work for the client. |
 
-> **Watch out:** on a new installation, **Create Automatic Renewal Invoice** and **Renew Order Via Existing Order** already work as **Yes**, but until this screen has been saved once they *show* **No**. If you save the screen without changing them, they become No: the module then creates no renewal invoices, and WHMCS invoices renewals by its own rules. Set both to **Yes** before you save.
+> **Watch out:** in versions 2.0.0 to 2.0.4, a new installation showed **Create Automatic Renewal Invoice** and **Renew Order Via Existing Order** as **No** although both worked as **Yes**, and saving the screen as shown turned them off. 2.0.5 and later show them as they work. If you saved this screen on an older version, check that both are set the way you want.
 
 > **Tip:** also set WHMCS's own rule for unpaid services (**System Settings > Automation Settings**, "Terminate after X days"). The module never terminates unpaid certificates itself. See [Cancellation, Expiry and Revocation](Cancellation-Expiry-Revocation).
 
@@ -82,7 +82,7 @@ Everything counts from the **end of the order**, the period the client paid for 
 | Days Before Expiry | When that invoice would be created (3, 7, 14, 21 or 30 days). | Not set | |
 | Send Expiration Notifications | Reminder days, comma separated, 0–30. | Empty | |
 
-> **Default:** in version 2.0.4 the module does not yet create renewal invoices or send expiry reminders for **One Time** services, whatever these three fields say. Use a recurring billing cycle (Annually, Biennially, Triennially) if you want the module to handle renewals.
+> **Default:** the module does not yet create renewal invoices or send expiry reminders for **One Time** services, whatever these three fields say. Use a recurring billing cycle (Annually, Biennially, Triennially) if you want the module to handle renewals.
 
 ## Common questions
 

@@ -11,7 +11,8 @@ A Legal Entity Identifier (LEI) is a 20-character code that identifies a company
 1. After payment the client gets "LEI Configuration Required".
 2. They search the company: by default in GLEIF (entities that have or had an LEI), and with **Company Register Search** on, also in the company registers. They can also enter the company by hand.
 3. They complete the legal entity, its addresses, the parent companies (level 2 data) and the signing authority, and confirm the submitted data.
-4. The service page shows the stage of the order. When the LEI is issued, the client gets "LEI Issued" and the LEI number links to its GLEIF record (also on the [admin service tab](Admin-Service-Tab)).
+4. When the LEI issuer has prepared the registration, the service page asks the client to check the data and click **Verify LEI code**. Nothing is registered until they do; if the data is wrong, they contact support instead (submitted data can not be changed in the client area).
+5. The service page shows the stage of the order. When the LEI is issued, the client gets "LEI Issued" and the LEI number links to its GLEIF record (also on the [admin service tab](Admin-Service-Tab)).
 
 ## Renewal and cancellation
 
