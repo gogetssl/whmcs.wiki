@@ -41,13 +41,22 @@ From 2.3.0 the service page has a **Mark and logo** card as soon as the logo was
 
 The module keeps the logo in its own table and shows it only as an image, never as page code: an SVG file can contain scripts. The logo is removed when the service is deleted.
 
+### Organization and contacts
+
+From 2.4.0 the service page has an **Organization and contacts** card once the client has filled in the enrolment page:
+
+- the organization: name, trading name, department, address, phone and D-U-N-S number (the fields the client entered);
+- the **Administrator** and, when there is one, the **Technical contact**: name, title, e-mail and phone.
+
+The certificate authority checks the organization in official business records and may call or e-mail the administrator to confirm the order, so the client can see here whom it will contact. Changes are made on the enrolment page, not in WHMCS.
+
 If ordering failed when the service was created, the service page offers **Order now**.
 
 > **Tip** - Tell your clients before they buy that they need the logo as an SVG Tiny Portable/Secure file and, for a VMC, the registration number of the trademark. Put it in the product description.
 
 ## Admin service tab
 
-The [module tab](Admin-Service-Tab) shows the TheSSLStore order, its status, the enrolment link while the client has not completed it, and the validity. From 2.3.0 it also shows the link to the logo step, the additional domains, every domain with its approval, the mark and its registration, the hosted logo and certificate links, and the logo itself with **Download SVG**.
+The [module tab](Admin-Service-Tab) shows the TheSSLStore order, its status, the enrolment link while the client has not completed it, and the validity. From 2.3.0 it also shows the link to the logo step, the additional domains, every domain with its approval, the mark and its registration, the hosted logo and certificate links, and the logo itself with **Download SVG**. From 2.4.0 it also shows the organization (with the certificate authority's organization ID), the administrator and the technical contact.
 
 ## Renewal and cancellation
 

@@ -4,7 +4,7 @@ Sell SSL certificates from your own WHMCS, under your own brand, at your own pri
 
 The GoGetSSL Module connects WHMCS to your GoGetSSL reseller account. Your clients order and pay in WHMCS like for any other product. The module buys the certificate from GoGetSSL, guides your client through setup and domain validation, and delivers the certificate. After that it takes care of reissues, renewals and reminders, so you don't have to do them by hand.
 
-**Latest version:** 2.3.2 (3 December 2026). [Download the ZIP](https://ggssl.com/cdn/releases/ggsmodule/GoGetSSL_Module_2.3.2.zip) or see the [releases on GitHub](https://github.com/gogetssl/whmcs-module/releases).
+**Latest version:** 2.4.0 (3 December 2026). [Download the ZIP](https://ggssl.com/cdn/releases/ggsmodule/GoGetSSL_Module_2.4.0.zip) or see the [releases on GitHub](https://github.com/gogetssl/whmcs-module/releases).
 **Requires:** PHP 8.1+ and WHMCS 8.6+ ([Requirements](Requirements)).
 
 ![GoGetSSL Module dashboard](https://raw.githubusercontent.com/wiki/gogetssl/whmcs/images/dashboard.png)
