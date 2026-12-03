@@ -43,6 +43,7 @@
 - [LEI Codes](LEI-Codes)
 - [Public IP SSL and X9](Public-IP-SSL-and-X9)
 - [CodeGuard](CodeGuard)
+- [Mark Certificates (VMC, CMC)](Mark-Certificates)
 
 **Settings**
 - [Overview](Settings)

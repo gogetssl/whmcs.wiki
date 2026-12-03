@@ -77,7 +77,7 @@ To change domains, let the client reissue from the client area, where the SAN fi
 
 ## Other product types
 
-S/MIME, code signing, LEI, ACME, Plan + Automate and CodeGuard services show fields of their own on the same tab: the e-mail addresses and their confirmation (S/MIME), the organization and delivery (code signing, including the token initialization code), the LEI number with a link to the GLEIF record, the subscription period and domains, or the licence. See [Other Products](Other-Products) and [ACME and Plan + Automate](ACME-and-Plan-Automate).
+S/MIME, code signing, LEI, ACME, Plan + Automate, CodeGuard and mark certificate services show fields of their own on the same tab: the e-mail addresses and their confirmation (S/MIME), the organization and delivery (code signing, including the token initialization code), the LEI number with a link to the GLEIF record, the subscription period and domains, the licence, or the enrolment link of a mark certificate. See [Other Products](Other-Products) and [ACME and Plan + Automate](ACME-and-Plan-Automate).
 
 A migrated certificate kept as a record shows "Record only": it is never invoiced for a renewal, and module actions are not available.
 

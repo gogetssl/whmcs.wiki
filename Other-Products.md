@@ -1,6 +1,6 @@
 # Other products
 
-SSL certificates are only part of what your clients need. From the same GoGetSSL account you can also sell S/MIME certificates for e-mail, code signing certificates for software, LEI codes for companies, and Public IP certificates; and, with a connected TheSSLStore account, CodeGuard website backup. Each of these has its own client page, because the client enters different details (an e-mail address, an organization, a legal entity) and no web server CSR is needed.
+SSL certificates are only part of what your clients need. From the same GoGetSSL account you can also sell S/MIME certificates for e-mail, code signing certificates for software, LEI codes for companies, and Public IP certificates; and, with a connected TheSSLStore account, CodeGuard website backup and mark certificates (VMC / CMC) for logos in e-mail. Each of these has its own client page, because the client enters different details (an e-mail address, an organization, a legal entity) and no web server CSR is needed.
 
 You import them on the [Products](Products) page like any other product.
 
@@ -14,6 +14,7 @@ You import them on the [Products](Products) page like any other product.
 | [Public IP SSL](Public-IP-SSL-and-X9#public-ip-ssl) | Servers reached by IP address | GoGetSSL | CSR without common name, IP addresses | SSL certificate |
 | [X9 PKI](Public-IP-SSL-and-X9#x9-pki) | As offered in your GoGetSSL account | GoGetSSL | As an SSL certificate | SSL certificate |
 | [CodeGuard](CodeGuard) | Website backup | TheSSLStore (connected) | Nothing | Licence and dashboard link |
+| [Mark certificates](Mark-Certificates) | Company logo in e-mail inboxes (BIMI) | TheSSLStore (connected) | Organization, logo, trademark - on the certificate authority's page | Mark certificate |
 
 The yearly subscriptions for automated certificates are described on [ACME and Plan + Automate](ACME-and-Plan-Automate).
 

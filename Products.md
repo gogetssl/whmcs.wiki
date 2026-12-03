@@ -20,7 +20,7 @@ The **Products** page is your shop window behind the scenes. It lists every prod
 | Product Name | The GoGetSSL product name. |
 | Brand | Certificate brand (for example Sectigo, DigiCert, GeoTrust, RapidSSL, GoGetSSL). |
 | Validation | DV, OV, EV or another type. |
-| Provider | The account that sells it: GoGetSSL, or TheSSLStore for CodeGuard when that account is connected. |
+| Provider | The account that sells it: GoGetSSL, or TheSSLStore for CodeGuard and mark certificates when that account is connected. |
 | Billing type | Recurring, One time or Free (for imported products). |
 | Status | One or more badges, see below. |
 
@@ -124,6 +124,7 @@ With **Sell as product addon** you can offer a certificate as an addon of anothe
 | Code signing certificates | [Code Signing](Code-Signing) |
 | LEI codes | [LEI Codes](LEI-Codes) |
 | CodeGuard (through a connected TheSSLStore account) | [CodeGuard](CodeGuard) |
+| Mark certificates VMC / CMC (through a connected TheSSLStore account) | [Mark Certificates](Mark-Certificates) |
 
 Products the module cannot sell (for example cloud code signing, document signing and mark certificates from GoGetSSL) are not listed.
 

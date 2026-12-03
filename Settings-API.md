@@ -4,7 +4,7 @@
 
 The module buys certificates from your GoGetSSL account on your clients' behalf. This screen is where you tell it which account to use. Without working credentials nothing can be imported, ordered or synchronised.
 
-You can also connect a **TheSSLStore** account. That adds products GoGetSSL does not sell itself (currently **CodeGuard** website backup) to your Products page.
+You can also connect a **TheSSLStore** account. That adds products GoGetSSL does not sell itself (currently **CodeGuard** website backup and **mark certificates** VMC / CMC) to your Products page.
 
 ![Settings: API](https://raw.githubusercontent.com/wiki/gogetssl/whmcs/images/settings-api.png)
 *The GoGetSSL account and the optional TheSSLStore connection.*
@@ -13,12 +13,12 @@ You can also connect a **TheSSLStore** account. That adds products GoGetSSL does
 
 - You first set it up: the [Setup Wizard](Setup-Wizard) fills this screen for you.
 - You generated a new Auth Token in your GoGetSSL account (for example after a staff change).
-- You want to sell CodeGuard.
+- You want to sell CodeGuard or mark certificates (VMC / CMC).
 
 ## Recommended setup
 
 - Enter your **Partner Code** and **Auth Token**. Use **Test Connection** before you save.
-- Leave **Connect TheSSLStore products** off unless you actually want to sell CodeGuard. Fewer accounts means fewer credentials to keep safe.
+- Leave **Connect TheSSLStore products** off unless you actually want to sell CodeGuard or mark certificates. Fewer accounts means fewer credentials to keep safe.
 
 ## How to change the Auth Token
 
@@ -41,7 +41,7 @@ Products both vendors sell are never offered from TheSSLStore, so nothing is imp
 
 | Setting | What it does | Default | Recommended |
 |---------|-------------|---------|-------------|
-| Connect | On: those products appear on the Products page for import. Off: they are hidden again. You can switch it off only while none of them is a WHMCS product. | Off | Off, unless you sell CodeGuard |
+| Connect | On: those products appear on the Products page for import. Off: they are hidden again. You can switch it off only while none of them is a WHMCS product. | Off | Off, unless you sell CodeGuard or mark certificates |
 | Live Partner Code / Live Auth Token | The live credentials of your TheSSLStore account. | Empty | |
 | Sandbox Partner Code / Sandbox Auth Token | The test credentials, used when Operation Mode is the test mode. | Empty | |
 | Operation Mode | Live or test mode for the TheSSLStore account. | Live | Live once tested |

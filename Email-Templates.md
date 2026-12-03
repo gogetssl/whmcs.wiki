@@ -79,6 +79,7 @@ Other options of an e-mail:
 | ACME Subscription Configuration | Order | An ACME subscription is ordered and has to be configured. |
 | LEI Configuration Required | Order | An LEI service is created, or its renewal needs the client: the client enters the legal entity and the signing person. |
 | CodeGuard Licence Ready | Order | A CodeGuard licence is set up (only with a connected TheSSLStore account). |
+| Mark Certificate Enrolment | Order | A mark certificate (VMC / CMC) is ordered: the link to the enrolment page (only with a connected TheSSLStore account). |
 | DNS Validation Switched to Email | Validation | DNS validation did not complete and AutoInstall switched the order to e-mail validation. |
 | S/MIME Mailbox Not Confirmed | Validation | 2 and 7 days after an S/MIME order while the client has not confirmed the e-mail from the certificate authority. |
 | Validation Warning | Validation | The certificate authority could not verify the validation file after several checks. |

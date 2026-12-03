@@ -6,7 +6,7 @@ The client chooses a method for each domain when configuring the certificate, ca
 
 ## The methods
 
-GoGetSSL offers these methods for Sectigo and DigiCert products (the methods of each product come from the GoGetSSL catalogue):
+GoGetSSL offers these methods for Sectigo and DigiCert products. The order form, reissue and the change of method offer the methods the product has in the catalogue today (from 2.3.2; before, the list saved when the product was imported), and the daily product update keeps the product's saved list in line:
 
 | Method | What the client does | Good to know |
 |--------|---------------------|--------------|

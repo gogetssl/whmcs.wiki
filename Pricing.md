@@ -35,6 +35,8 @@ The grid shows one currency at a time (choose it with **Currency**). For every p
 
 Under each price you see **cost** (your reseller cost in this currency) and, when [markups](Client-Markups) exist, what the client pays.
 
+> **VAT in the cost (from 2.3.0):** if your GoGetSSL account pays VAT (an EU account without a validated VAT number), the reseller cost is the price plus VAT, as you are charged. A note at the top of the page names the rate included. Automatic pricing, the below-cost check, renewal costs and the cost and profit [reports](Reports-and-Statistics) all use this cost. Accounts without VAT see no change.
+
 - An **empty price** disables that billing cycle on the order form.
 - A **red field** is below your reseller cost.
 - **Auto** ticked: the price update cron reprices the product from the cost and the margin. Untick it for products whose prices you set yourself.
