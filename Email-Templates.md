@@ -96,7 +96,7 @@ Other options of an e-mail:
 | Certificate Autorenewed | Renewals and reminders | The renewal order was placed with the certificate authority (with the same order details). |
 | Renewal Details Required | Renewals and reminders | A renewal is paid and the client has to submit the details again. |
 | Renewal Invoice Created | Renewals and reminders | The module created a renewal invoice. **Disabled by default** (see above). |
-| Product Discontinued | Renewals and reminders | Sent with the renewal invoice when GoGetSSL no longer sells the service's product (retired or removed). |
+| Product Discontinued | Renewals and reminders | Sent with the renewal invoice when GoGetSSL no longer sells the service's product (retired or removed), unless a replacement product is set for it. |
 | ACME Subscription Expiration | Renewals and reminders | The renewal invoice of an ACME subscription was created. |
 | ACME Subscription Renewal | Renewals and reminders | The renewal invoice of an ACME subscription was paid. |
 | Auto Reissue Failed | Problems | The automatic reissue before expiry failed after all attempts. |

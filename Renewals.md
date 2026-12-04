@@ -47,6 +47,8 @@ What existing services pay when your prices change is set in **Renewal prices of
 
 If GoGetSSL no longer sells the product of a service, the client gets "Product Discontinued" with the renewal invoice. See [Catalogue Sync](Catalogue-Sync).
 
+To keep such services renewing, choose a **Replacement product** for the discontinued product ([Products](Products#product-actions)). Renewals are then ordered as the replacement, the client keeps the WHMCS product and price, and no "Product Discontinued" e-mail is sent.
+
 ### Unpaid renewals
 
 The module does not terminate unpaid certificates. WHMCS does, with its own **Terminate after X days** rule (**System Settings > Automation Settings**), and the termination cancels the order at GoGetSSL when **Cancel Vendor Order On Terminate** is on (see [Cancellation, Expiry and Revocation](Cancellation-Expiry-Revocation)). A certificate that expires without renewal is terminated by the order status sync ("Certificate Expired").
