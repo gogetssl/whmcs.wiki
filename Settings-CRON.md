@@ -41,6 +41,7 @@ Each job's block shows what it does, its state, its last run and how often it ru
 | Prices and catalogue update: how often it runs | every day, every week, every month, never | every day | every day |
 | Order status sync: how often it runs | every 5 / 10 / 30 minutes, every hour, every 3 / 12 hours, every day, never | every 5 minutes | every 5 minutes |
 | Renewals, reminders and expiry: how often it runs | every day, never | every day | every day |
+| Validation details: how often it runs | every 6 / 12 hours, every day, never | every 12 hours | every 12 hours |
 | AutoInstall queue (cPanel) | No choice: it runs every time the module's cron line starts. | | |
 
 > **Tip:** a slower status sync means clients wait longer for their certificate after validation. 5 minutes is light on your server, because only pending orders are checked.

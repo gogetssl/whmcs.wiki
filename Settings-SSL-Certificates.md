@@ -56,6 +56,7 @@ The lower half of this screen (**Renewals** and **Recurring and One-time Orders*
 |---------|-------------|---------|-------------|
 | Skip the web server question | Yes: clients are not asked which web server they use ("Other" is recorded). No: clients choose their web server from the WHMCS list; the choice is shown on the service. The certificate is the same either way. | Yes | Yes |
 | Require Agreement | The client has to accept the subscriber agreement of the product's certificate authority before the order is placed. The agreement is chosen automatically from the product's brand. | On | On |
+| Let clients choose the DCV scope | Only for TheSSLStore DigiCert products with one domain: the client chooses whether DigiCert validates the base domain or only the exact name ordered. GoGetSSL products don't take a DCV scope, so this setting changes nothing for them. | Off | Off |
 | Sectigo agreement | For Sectigo, Comodo, PositiveSSL, InstantSSL, EssentialSSL: **Agreement link** (opened from the checkbox; empty = the name without a link) and **Text above the checkbox** (optional, HTML allowed). | Link to the Sectigo legal page | Keep |
 | DigiCert agreement | The same for DigiCert, GeoTrust, RapidSSL and Thawte. | Link to the DigiCert legal repository | Keep |
 | GoGetSSL agreement | The same for GoGetSSL-brand products. | Link to the GoGetSSL legal page | Keep |

@@ -34,6 +34,7 @@ If the cron does not run, clients wait for their certificates and renewals are n
 | **Order status sync** | Asks GoGetSSL which orders changed since the last run (issued, renewed, reissued, expired, cancelled, revoked) and updates only those services: stores and sends issued certificates, sets the dates. | Every 5 minutes (default; 5 minutes to 1 day, or never) |
 | **Prices and catalogue update** | Reads the GoGetSSL catalogue and prices, refreshes product settings, announcements and your account manager details, updates the prices of products with Auto on, checks for prices below cost, and records catalogue changes. | Every day (default and recommended; also week, month, never) |
 | **Renewals, reminders and expiry** | Expiry and reissue reminder e-mails, automatic renewal invoices, subscription invoices, and the cancellation of unpaid subscriptions before they renew. Do not disable it if you bill renewals automatically. | Every day (default) |
+| **Validation details** | Reads every open certificate order again for what the order status sync does not report: the validation status of each domain and, for OV and EV certificates, the status of the organization validation. Clients and admins then see current validation details on the order. | Every 12 hours (default and recommended; also 6 hours, 1 day, never) |
 | **AutoInstall queue (cPanel)** | Validation, installation, renewal and automatic reissue of AutoInstall certificates. | Every time the cron line runs (every 5 minutes) |
 
 Each time the line runs, the module also:
@@ -64,6 +65,7 @@ To test a job or schedule it separately, run it on the server from the WHMCS fol
 php -q modules/addons/GGSModule/cron/cron.php SSLCertificates
 php -q modules/addons/GGSModule/cron/cron.php ProductPricingUpdate
 php -q modules/addons/GGSModule/cron/cron.php RenewalNotifyCertificate
+php -q modules/addons/GGSModule/cron/cron.php OrderDetails
 php -q modules/addons/GGSModule/cron/cron.php SSLAutoInstall
 ```
 
