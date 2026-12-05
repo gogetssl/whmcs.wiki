@@ -1,1 +1,1 @@
-GoGetSSL Module for WHMCS - documentation for version 2.0.x. [Quick Start](Quick-Start) | [Best Practices](Best-Practices) | [Troubleshooting](Troubleshooting) | [Releases](https://github.com/gogetssl/whmcs-module/releases)
+GoGetSSL Module for WHMCS - documentation for version 2.0.x. [Quick Start](Quick-Start) | [Best Practices](Best-Practices) | [Troubleshooting](Troubleshooting) | [Releases](https://github.com/gogetssl/whmcs/releases)

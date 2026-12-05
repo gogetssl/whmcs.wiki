@@ -17,7 +17,7 @@ When a new version exists, the dashboard shows "Version X of the module is avail
 - **Previous version** with the rollback button, when a backup exists;
 - **Update history**.
 
-Releases come from the GitHub releases of [gogetssl/whmcs-module](https://github.com/gogetssl/whmcs-module/releases), with a copy on the GoGetSSL CDN as a fallback.
+Releases come from the GitHub releases of [gogetssl/whmcs](https://github.com/gogetssl/whmcs/releases), with a copy on the GoGetSSL CDN as a fallback.
 
 ## Server checks
 
@@ -56,7 +56,7 @@ Under **Previous version**, click **Roll back to X** and confirm. The files of t
 
 Use it when the page says an automatic update is not possible.
 
-1. Download the ZIP from the link on the Module update page, or from the [releases](https://github.com/gogetssl/whmcs-module/releases) (current: [GoGetSSL_Module_2.7.0.zip](https://ggssl.com/cdn/releases/ggsmodule/GoGetSSL_Module_2.7.0.zip)).
+1. Download the ZIP from the link on the Module update page, or from the [releases](https://github.com/gogetssl/whmcs/releases) (current: [GoGetSSL_Module_2.8.0.zip](https://ggssl.com/cdn/releases/ggsmodule/GoGetSSL_Module_2.8.0.zip)).
 2. Make a backup of `modules/addons/GGSModule` and `modules/servers/GGSModule`, including your `overrides` folders.
 3. Upload the new `modules/addons/GGSModule` and `modules/servers/GGSModule` over the old ones.
 4. Put your `overrides` folders back if they were replaced.

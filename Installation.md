@@ -13,7 +13,7 @@ The ZIP holds two folders that work as one product:
 
 ## How to download the module
 
-1. Download the latest ZIP from the link on [Home](Home). The same file is attached to each release on [GitHub](https://github.com/gogetssl/whmcs-module/releases).
+1. Download the latest ZIP from the link on [Home](Home). The same file is attached to each release on [GitHub](https://github.com/gogetssl/whmcs/releases).
 2. Unpack it on your computer. You get a `modules` folder with `modules/addons/GGSModule` and `modules/servers/GGSModule`.
 
 ## How to upload the files
