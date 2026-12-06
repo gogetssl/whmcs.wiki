@@ -41,11 +41,20 @@ The client opens the service in the client area (see the screenshots on [Client 
 - **CSR** - paste their own, or tick **Generate CSR automatically** and enter the common name. The generate option appears only when the **CSR generator** is enabled in [Settings > SSL Certificates](Settings-SSL-Certificates). Without it, a client without a CSR cannot submit the form.
 - **Additional domains (SANs)**, up to the number paid for. A note says whether the www name of the main domain is included automatically or must be added.
 - **Domain validation method** per domain: e-mail (with the approver address), HTTP file, HTTPS file, or DNS record. See [Domain Validation](Domain-Validation#which-method-should-i-choose).
-- **Contacts**: the administrative contact, and for OV/EV the organization details.
+- **Contacts**: the administrative contact, and for OV/EV the organization: one of the client's saved organizations, or a new one (see [Organizations](#organizations-ov-and-ev)).
 - **Web server** - only when you ask for it in Settings; it does not change the certificate.
 - The **subscriber agreement** of the certificate authority, when required.
 
 On submit, the module completes the order at GoGetSSL and the service moves to validation. For OV and EV certificates the client also gets the "Organization Validation Required" e-mail. Your own code can react through the hook described in [Customization](Customization#hooks).
+
+### Organizations (OV and EV)
+
+Since 2.9.0 every client has their own list of organizations.
+
+- On an OV or EV order the form offers the client's saved organizations, or **Add a new organization** with the organization details (name, assumed name, division, DUNS, address, phone) and the organization contact. A new organization is saved to the client's list for the next order.
+- Clients manage the list on **My Organizations** in the client area (see [Client Area](Client-Area#ssl-summary-and-menu)).
+- The organization details are sent with the order to GoGetSSL.
+- Admin area: the client summary page (*Clients > View/Search Clients > the client*) has an **OV / EV organizations** box with the client's list and a **Remove** button per organization.
 
 ### The private key of a generated CSR
 

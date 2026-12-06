@@ -16,6 +16,7 @@ The pages follow the WHMCS theme you use. The module adds its own service pages,
 - **Sidebar**: an "SSL Certificates" menu with the same filters, **By Domain** and **SSL Tools**. Choose the pages it appears on with **Show the SSL menu on**.
 - **My SSL Certificates** (`index.php?m=GGSModule`): the list of the client's certificates with domain, product, status, valid till and next due date, and **Manage** or **Pay Invoice** buttons. Status labels: Issued, Processing, Pending, Awaiting Configuration, Cancelled, Terminated, Expired, Rejected, Revoked.
 - **SSL Certificates by Domain** (`index.php?m=GGSModule&page=domains`): every domain with its current certificate and the history of the earlier ones.
+- **My Organizations** (`index.php?m=GGSModule&page=organizations`, link in the sidebar): the organizations the client uses on OV and EV orders. The client adds organizations, edits one until it is used on an order, and removes them. See [Ordering and Configuration](Ordering-and-Configuration#organizations-ov-and-ev).
 - **SSL Tools** (`index.php?m=GGSModule&page=tools`): CSR and certificate decoder, key match (certificate, CSR, private key), format converter (including PFX), CSR generator and SSL checker. They run on your server and call no API.
 
 "Expires Soon" uses the **Expires Soon (days)** setting (30 by default). Set it to the same number as your first renewal reminder.
@@ -47,7 +48,7 @@ Then, depending on the product:
 
 - **Additional domains (SAN)**, one per line, up to the number paid for. A note says whether the www name of the main domain is included automatically or must be added as an additional domain.
 - **Domain Validation Method**: Email (with **Approver email**), HTTP File, HTTPS File, DNS - CNAME record or DNS - TXT record. See [Domain Validation](Domain-Validation).
-- **Administrative Contact** (pre-filled from the client profile), and for OV/EV the organization.
+- **Administrative Contact** (pre-filled from the client profile), and for OV/EV the organization: pick one from **My Organizations** or **Add a new organization** (saved to the list for the next order).
 - **Web server** (only when you ask for it in Settings).
 - The **subscriber agreement** checkbox of the certificate authority (for example "I have read and accept the Sectigo Subscriber Agreement").
 
