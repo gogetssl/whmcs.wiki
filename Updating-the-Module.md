@@ -56,7 +56,7 @@ Under **Previous version**, click **Roll back to X** and confirm. The files of t
 
 Use it when the page says an automatic update is not possible.
 
-1. Download the ZIP from the link on the Module update page, or from the [releases](https://github.com/gogetssl/whmcs/releases) (current: [GoGetSSL_Module_2.9.1.zip](https://ggssl.com/cdn/releases/ggsmodule/GoGetSSL_Module_2.9.1.zip)).
+1. Download the ZIP from the link on the Module update page, or from the [releases](https://github.com/gogetssl/whmcs/releases) (current: [GoGetSSL_Module_2.10.0.zip](https://ggssl.com/cdn/releases/ggsmodule/GoGetSSL_Module_2.10.0.zip)).
 2. Make a backup of `modules/addons/GGSModule` and `modules/servers/GGSModule`, including your `overrides` folders.
 3. Upload the new `modules/addons/GGSModule` and `modules/servers/GGSModule` over the old ones.
 4. Put your `overrides` folders back if they were replaced.
