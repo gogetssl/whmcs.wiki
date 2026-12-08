@@ -24,7 +24,7 @@ The GoGetSSL Module connects WHMCS to your GoGetSSL reseller account. Your clien
 - **Catalogue and prices.** It imports GoGetSSL products into WHMCS and keeps your prices above your reseller cost with an automatic margin, a minimum profit, rounding and below-cost alerts. See [Pricing](Pricing).
 - **The whole certificate journey.** Purchase on payment, a guided setup form for your client, every validation method (e-mail, DNS, HTTP/HTTPS file), automatic delivery, reissues, renewals and expiry reminders. See [Certificate Lifecycle](Certificate-Lifecycle).
 - **Less support work.** Clients check validation, download every certificate format and reissue on their own. On cPanel hosting, [AutoInstall SSL](AutoInstall-SSL) installs and reissues certificates by itself.
-- **More than SSL.** [ACME and Plan + Automate](ACME-and-Plan-Automate) subscriptions, [S/MIME](S-MIME-Certificates), [code signing](Code-Signing), [LEI codes](LEI-Codes), [Public IP SSL](Public-IP-SSL-and-X9), and [CodeGuard](CodeGuard) and [mark certificates (VMC / CMC)](Mark-Certificates) through a connected TheSSLStore account.
+- **More than SSL.** [ACME and Plan + Automate](ACME-and-Plan-Automate) subscriptions, [S/MIME](S-MIME-Certificates), [code signing](Code-Signing), [LEI codes](LEI-Codes), [Public IP SSL](Public-IP-SSL-and-X9), [X9 PKI for TLS](X9-PKI), and [CodeGuard](CodeGuard) and [mark certificates (VMC / CMC)](Mark-Certificates) through a connected TheSSLStore account.
 - **Visibility.** A [dashboard](Dashboard), [reports](Reports-and-Statistics), a certificate log per order, and e-mail alerts when something needs you.
 
 ## Need help?

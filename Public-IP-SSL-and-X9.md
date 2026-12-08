@@ -16,7 +16,7 @@ Public IP certificates secure public IP addresses, with or without additional do
 
 ## X9 PKI
 
-GoGetSSL X9 PKI certificates appear in the product list when your GoGetSSL account offers them, and are ordered, validated and delivered like SSL certificates. Everything in [Certificate Lifecycle](Certificate-Lifecycle) applies.
+X9 PKI for TLS certificates (for the financial industry, not trusted by browsers) are ordered, validated and delivered like OV SSL certificates. See [X9 PKI for TLS](X9-PKI) for when to sell them, the product rules and the client steps.
 
 ## Related pages
 

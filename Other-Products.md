@@ -12,7 +12,7 @@ You import them on the [Products](Products) page like any other product.
 | [Code signing](Code-Signing) | Signing software and drivers | GoGetSSL | Organization, administrator, delivery | Hardware token shipped, existing token, or own HSM |
 | [LEI codes](LEI-Codes) | Companies in financial transactions | GoGetSSL | Legal entity, parents, signing person | LEI number |
 | [Public IP SSL](Public-IP-SSL-and-X9#public-ip-ssl) | Servers reached by IP address | GoGetSSL | CSR without common name, IP addresses | SSL certificate |
-| [X9 PKI](Public-IP-SSL-and-X9#x9-pki) | As offered in your GoGetSSL account | GoGetSSL | As an SSL certificate | SSL certificate |
+| [X9 PKI](X9-PKI) | TLS between banks, payment networks and their partners (X9 Financial PKI) | GoGetSSL | As an OV SSL certificate | SSL certificate |
 | [CodeGuard](CodeGuard) | Website backup | TheSSLStore (connected) | Nothing | Licence and dashboard link |
 | [Mark certificates](Mark-Certificates) | Company logo in e-mail inboxes (BIMI) | TheSSLStore (connected) | Organization, logo, trademark - on the certificate authority's page | Mark certificate |
 
