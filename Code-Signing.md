@@ -30,11 +30,11 @@ A renewal reuses the token: there is no shipping fee on the renewal invoice.
 
 The certificate authority validates the organization ("Validation in progress"); the client also gets "Organization Validation Required". When issued ("Code Signing Certificate Issued"):
 
-- new token: the token is shipped with the certificate to the shipping address;
+- new token: the token is shipped with the certificate to the shipping address. The e-mail carries the shipment tracking link when the certificate authority provides one, and a link to DigiCert's guide for setting up the token;
 - existing token: the administrator gets instructions to install it on the token;
 - HSM: the administrator gets instructions to download it for the HSM.
 
-The [admin service tab](Admin-Service-Tab) shows the organization, the delivery, and where the certificate authority provides one, the token initialization code (also shown to the client). "Code Signing Expiration" reminds the client before expiry.
+The [admin service tab](Admin-Service-Tab) shows the organization, the delivery, and where the certificate authority provides one, the token initialization code (also shown to the client). For a shipped token, the client's service page and the admin tab also show a **Token set-up** link to DigiCert's eToken set-up guide once the certificate is issued. "Code Signing Expiration" reminds the client before expiry.
 
 ## Related pages
 
