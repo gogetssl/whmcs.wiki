@@ -122,6 +122,7 @@ Each e-mail also has its own fields, listed under **Fields of this e-mail** in t
 | Certificate Autorenewed | `{$domain}`, `{$order_number}`, `{$common_name}`, `{$order_url}` |
 | Auto Reissue Failed | `{$domain}`, `{$cert_expiry}`, `{$days_left}`, `{$error_message}`, `{$order_url}` |
 | Certificate Revoked | `{$domain}`, `{$serial_number}`, `{$support_url}`, `{$order_url}` |
+| Code Signing Certificate Issued | `{$cs_organization}`, `{$cs_valid_till}`, `{$cs_method}`, `{$cs_tracking_url}`, `{$cs_token_setup_url}`, `{$order_url}` |
 | LEI Issued | `{$lei_number}`, `{$lei_legal_name}`, `{$lei_valid_till}`, `{$lei_is_renewal}`, `{$order_url}` |
 
 > **Tip** - The field `{$ssl_certyficate}` is spelled this way on purpose (compatibility with templates of the legacy module).
