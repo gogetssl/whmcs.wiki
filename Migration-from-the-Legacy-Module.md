@@ -3,7 +3,7 @@
 If you used the earlier GoGetSSL module for WHMCS (folder and module name **SSLCENTERWHMCS**), the GoGetSSL Module can take over its products, certificate orders, subscriptions and settings. Your clients keep their services, and renewals, reissues, validation and e-mails simply continue in the new module. The migration takes backups first, either completes or undoes itself, and you can roll it back for 14 days.
 
 ![Migration page](https://raw.githubusercontent.com/wiki/gogetssl/whmcs/images/migration.png)
-*The Migration page: what the legacy module holds, the choices before the start, and the result of each run.*
+*The Migration page: the start panel on top, the five steps of a run, and the result of each run.*
 
 ## Before you start
 
@@ -13,7 +13,7 @@ If you used the earlier GoGetSSL module for WHMCS (folder and module name **SSLC
 - **Choose a quiet moment.** The run is fast (thousands of services take minutes), but don't configure SSL services while it runs.
 - **Have the cron line ready.** Afterwards the legacy cron lines must go and the module's own line must exist ([CRON Jobs](CRON-Jobs)).
 
-> **Tip** Download the **dry-run report** first. It shows what would happen to every product and service without changing anything.
+> **Tip** Download the **Preview report (CSV)** first. It shows what would happen to every product and service without changing anything.
 
 ## What is moved
 
@@ -43,15 +43,21 @@ Some legacy products may no longer exist at GoGetSSL. The Migration page lists t
 
 Run it from the setup wizard (when you chose **Migrate**) or later from **Addons > GoGetSSL Module > More > Migration**.
 
-1. Read the summary: products, active services, SSL orders, subscriptions, AutoInstall tasks, unconfigured orders.
-2. Click **Download dry-run report (CSV)** and check it for services that would be skipped.
-3. Make a choice for each product without an equivalent.
-4. Start with one of:
-   - **Start migration** - the default: backups first, AutoInstall keys fetched from cPanel, the legacy addon deactivated after the switch, legacy log tables included in the backup.
-   - **Start without fetching cPanel keys** - when the cPanel servers cannot be reached.
-   - **Start and keep the legacy addon active** - when you want to deactivate it yourself later.
-5. Keep the page open. You see: Preparing (backups), Migrating services, Switching products and orders, Completed.
-6. Read the result: how many services were checked, and anything not migrated, with the reason.
+The page starts with what the move means for your clients and the **Start migration** button. Below it, five steps show what a run does, and two short lists show what stays the same and what happens if something goes wrong. The counts and technical details are folded under **What will be moved**, older runs under **Earlier runs**.
+
+1. If the page shows "N legacy products have no equivalent", click **Choose below** and make a choice for each of them (see above). The migration cannot start before that.
+2. Click **Preview report (CSV)** and check it for services that would be skipped. It changes nothing.
+3. Click **Start migration** and confirm. This is the default: backups first, the legacy addon deactivated after the switch.
+   The rare variants are under **More options**:
+   - **Start and keep the legacy addon active** - the legacy module stays on after the move; turn it off later under **System Settings > Addon Modules**.
+   - **Skip (keep standalone)** - nothing is moved; both modules run side by side and you can still migrate later.
+4. Keep the page open. The five steps light up as the run goes:
+   1. **Pause the old module** - its crons, hooks and buttons stop, so nothing changes during the move.
+   2. **Back up** - its tables and every WHMCS row the move changes; kept 14 days.
+   3. **Move services** - products, orders and subscriptions.
+   4. **Switch and check** - orders placed meanwhile are added, then every service is checked.
+   5. **Turn off the old module** - its tables stay, so you can roll back.
+5. Read the result: how many services were checked, and anything not migrated, with the reason. The cron lines to change on your server are shown as **One thing left**.
 
 ### While it runs
 
