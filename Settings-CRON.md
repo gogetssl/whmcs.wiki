@@ -46,10 +46,26 @@ Each job's block shows what it does, its state, its last run and how often it ru
 
 > **Tip:** a slower status sync means clients wait longer for their certificate after validation. 5 minutes is light on your server, because only pending orders are checked.
 
+## Instant updates from GoGetSSL
+
+GoGetSSL can tell your WHMCS the moment a certificate is issued. The module then reads that order at once, so the service turns active and the certificate e-mail goes out within seconds, not at the next order status sync.
+
+- **On by itself.** While a GoGetSSL order waits for its certificate, the order status sync turns instant updates on, and again after your WHMCS address changes. The card on this screen shows the state, the address and when they were turned on.
+- **Turn on / Turn off.** Turn on checks first that GoGetSSL can reach your WHMCS. Turn off keeps them off until you turn them on again.
+- **Where the updates arrive.** GoGetSSL posts them to `modules/addons/GGSModule/webhook.php` on your WHMCS address (**WHMCS System URL** under **System Settings > General Settings > General**).
+- **Safe by design.** An update only names an order. The module reads that order from GoGetSSL with its own API credentials and trusts nothing else in the update.
+
+> **Watch out:** `webhook.php` must be reachable from the internet. If the whole site sits behind a password, an IP filter or a bot check (Cloudflare, a WAF), allow the path `/modules/addons/GGSModule/webhook.php`. The admin area can stay protected.
+
+If updates do not arrive, nothing breaks: the order status sync keeps updating orders on its schedule.
+
 ## Common questions
 
 **The panel says the jobs don't run.**
 Check that the cron line runs as the file owner with the right PHP version. See [CRON Jobs](CRON-Jobs) and [Troubleshooting](Troubleshooting).
+
+**Instant updates say GoGetSSL cannot reach WHMCS.**
+Open `https://<your WHMCS>/modules/addons/GGSModule/webhook.php` from outside your network. A password prompt, a block page or a bot check means the path is not open: allow it (see [Instant updates from GoGetSSL](#instant-updates-from-gogetssl)). Also check that the System URL is your public address.
 
 **Can I use the WHMCS cron instead?**
 The module's jobs also start from the WHMCS cron, but the module's own line runs them on their own schedule (for example the 5-minute status sync). Use the module's line.
