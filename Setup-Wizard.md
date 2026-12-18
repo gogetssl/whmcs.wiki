@@ -2,7 +2,7 @@
 
 The setup wizard ("Module Installation") gets you from an installed module to a connected account with your first products, without hunting through settings. It opens the first time you go to **Addons > GoGetSSL Module**. You can leave at any time and come back through the same menu entry.
 
-The wizard has six steps. **Legacy modules** appears only when an earlier GoGetSSL module is found, and a **Migration** step appears before **Finalization** only when you chose to migrate.
+The wizard has five steps: Welcome, Compatibility check, API connection, Choose products and Finalization. When an earlier GoGetSSL module is found, a **Legacy modules** step is added after the compatibility check (six steps). If you choose to migrate, a **Migration** step comes before **Finalization** (seven steps).
 
 ## Step 1: Welcome
 
