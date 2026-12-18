@@ -32,8 +32,19 @@ Releases come from the GitHub releases of [gogetssl/whmcs](https://github.com/go
 | Free disk space | Room for the download and the backup. |
 | OPcache | OPcache that never rechecks files would keep the old code: ask your host to restart PHP after a manual update. |
 | No other update running | |
-| Server can check the new version | The site must be able to reach itself over HTTP(S) to test the new version. |
+| Server can check the new version | The server must be able to open one file of the module through your WHMCS address, to test the new version before it is kept. See below. |
 | No files changed by hand | Files you changed in the module folders will be replaced. Only a warning: keep your changes in the `overrides` folders (see [Customization](Customization)). |
+
+### When "Server can check the new version" fails
+
+Before an update is kept, the server opens `modules/addons/GGSModule/update-health.php` on your WHMCS address (the System URL in **System Settings > General Settings**). It loads the new version through the web server, and if that fails the update is undone at once. The file answers only to a one-time code that the update creates, so it is safe to let through.
+
+The check fails when:
+
+- **the whole site is behind a password** (HTTP 401) or **a firewall or bot check blocks the request** (HTTP 403). Let this one file through for requests that come from the server itself. Protecting only the admin area is fine: the check does not open it.
+- **the server cannot reach its own address** (no answer): for example a firewall that blocks the server's own public IP, or a System URL that does not resolve on the server.
+
+The page shows the exact address and the error. Until it is fixed, update from the command line ([Command line](#command-line)): it runs the same test with a separate PHP process.
 
 ## How to install an update
 
