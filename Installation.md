@@ -21,7 +21,9 @@ The ZIP holds two folders that work as one product:
 1. Connect to your WHMCS server (SFTP, SSH or the file manager of your hosting panel).
 2. Upload `modules/addons/GGSModule` into the `modules/addons/` folder of your WHMCS.
 3. Upload `modules/servers/GGSModule` into the `modules/servers/` folder of your WHMCS.
-4. Make sure the files belong to the user PHP runs as, and that PHP can write to `modules/addons/GGSModule/storage`. If the compatibility check later reports "Storage folders", it shows the exact command to fix the permissions.
+4. Make sure the files belong to the user PHP runs as, and that PHP can write to `modules/addons/GGSModule/storage`. If the compatibility check later reports "Storage folders", it shows the exact command to fix the permissions. The usual permissions are 755 for folders and 644 for files; nothing in the two folders should be writable for every user of the server.
+
+> **Watch out** - Did you unpack a ZIP of version 2.15.0 or older directly on the server? Its files could be writable for every user there. Set 755 for folders and 644 for files in `modules/addons/GGSModule` and `modules/servers/GGSModule`. Since 2.15.1 the ZIP sets these permissions itself. If you unpack it as another user (for example root), change the owner of both folders to the user PHP runs as: one-click updates need it.
 
 ## How to activate the addon
 

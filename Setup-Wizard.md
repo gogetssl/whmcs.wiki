@@ -33,7 +33,7 @@ Nothing is changed here. Click **Next step**.
 
 If the earlier GoGetSSL module (SSLCENTERWHMCS) is installed, the wizard shows what it holds and whether its version can be migrated. Choose:
 
-- **Migrate to this module** - products, orders, subscriptions and AutoInstall certificates move over later in the wizard. Backups are taken first, and you can roll back for 14 days.
+- **Migrate to this module** - products, orders, subscriptions and AutoInstall certificates move over later in the wizard. Backups are taken first, and you can roll back for 14 days, as long as the module has taken no new order or renewal.
 - **Install as a new standalone module** - the legacy module keeps running untouched, side by side.
 
 Nothing changes in this step. Read [Migration from the Legacy Module](Migration-from-the-Legacy-Module) before you choose.
@@ -73,7 +73,7 @@ This is the same list as on the [Products](Products) page.
 
 > **Tip** Import only a few products now and set your pricing rule before you add more. The import margin is used only once; see [Products](Products#how-to-import-products).
 
-You can skip this step and import later.
+You can skip this step and import later. If you ticked products but did not import them, **Next step** asks first: import them now with a product group and prices, or continue without them.
 
 ## Migration (only when you chose to migrate)
 

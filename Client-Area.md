@@ -98,10 +98,22 @@ The page says "Your <product> is issued and ready for installation" (or "issued 
 | Renew SSL | Creates the renewal invoice ("The invoice for renewal has been generated successfully"). Shown before or after expiry depending on your renewal settings (both off by default). One-time services cannot be renewed here. |
 | Buy Extra SANs | Opens the WHMCS upgrade page for the SAN options. After payment the client reissues with the new domains. |
 | Send certificate by email | Sends the "Send Certificate" e-mail again. |
-| Cancel Certificate | Asks for confirmation ("an issued certificate stops working and cannot be used again"), then cancels the order at GoGetSSL. |
+| Cancel Certificate | Asks for confirmation ("an issued certificate stops working and cannot be used again"), then cancels the order at GoGetSSL. With **Clients Cancel Certificates At Once** off in [Settings > General](Settings-General), it opens the WHMCS cancellation request instead. |
 | Contact Details | Shows the contacts of the order. |
 
 When a service is cancelled or terminated, the page says the certificate is no longer available and downloads, reissue and validation are turned off.
+
+## Users of a client account
+
+In WHMCS a client account can have more users than its owner. The owner can do everything. Since 2.15.0 every other user needs the matching WHMCS permission to change a service:
+
+| Action | WHMCS permission |
+|--------|------------------|
+| Renew, buy extra SANs or domains | Place New Orders/Upgrades/Cancellations |
+| Set up, validate, reissue, install or cancel a certificate or subscription, send it by e-mail | View & Modify Product Passwords |
+| Open the CodeGuard dashboard | Perform Single Sign-On |
+
+Without the permission the client sees "Your user account may not do this for this service. Ask the owner of the account for the permission." The owner gives permissions in the client area under **User Management**.
 
 ## Renewals in the client area
 

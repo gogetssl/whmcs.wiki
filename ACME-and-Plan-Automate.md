@@ -51,7 +51,7 @@ The service page also shows the order status, the renewal date, whether auto-ren
 | Buy more domains / refund | Changes the number of slots. More slots create an invoice; the domains are added when it is paid. Slots can be given back only within 30 days of buying them (empty slots at any time). |
 | Check certificate details | Reads the subscription from GoGetSSL again. |
 | Stop auto-renewal | The subscription runs to its end date and is not renewed. After this it cannot be cancelled early: the page shows the end date instead of the Cancel button. |
-| Cancel subscription | Cancels the subscription now. This cannot be undone. |
+| Cancel subscription | Cancels the subscription now. This cannot be undone. With **Clients Cancel Certificates At Once** off in [Settings > General](Settings-General), it opens the WHMCS cancellation request instead. |
 
 ## Plan + Automate: what the client does
 

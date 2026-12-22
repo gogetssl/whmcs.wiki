@@ -36,6 +36,7 @@ Use **Show: All / Imported / Not imported** and **Validation: All types / DV / O
 | Retired | Imported and retired: nobody can order it. |
 | Removed by GoGetSSL | GoGetSSL no longer sells it. Existing services keep working, but plan a replacement. |
 | Check options | The configurable options of the WHMCS product (for example the SAN limits) no longer match what GoGetSSL allows. Use **Fix options**. |
+| Bought before payment | The product is set up as soon as the order is placed, so the certificate is bought at GoGetSSL before the client has paid. An order that is never paid still costs you. Change **Auto Setup** to "as soon as the first payment is received". |
 
 ## How to import products
 

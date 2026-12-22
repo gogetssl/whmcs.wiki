@@ -11,7 +11,7 @@ If you used the earlier GoGetSSL module for WHMCS (folder and module name **SSLC
 - **Install the GoGetSSL Module next to the legacy module.** Do not delete or deactivate the legacy module: the migration reads its data and switches it off at the end.
 - **API credentials:** if the GoGetSSL Module has none yet, the migration copies them from the legacy module. The page tells you which case applies.
 - **Choose a quiet moment.** The run is fast (thousands of services take minutes), but don't configure SSL services while it runs.
-- **Have the cron line ready.** Afterwards the legacy cron lines must go and the module's own line must exist ([CRON Jobs](CRON-Jobs)).
+- **Cron line.** In most cases there is nothing to add, because the module runs its jobs from the WHMCS cron. Only when that cron cannot start them does the page ask for one line ([CRON Jobs](CRON-Jobs)).
 
 > **Tip** Download the **Preview report (CSV)** first. It shows what would happen to every product and service without changing anything.
 
@@ -53,11 +53,11 @@ The page starts with what the move means for your clients and the **Start migrat
    - **Skip (keep standalone)** - nothing is moved; both modules run side by side and you can still migrate later.
 4. Keep the page open. The five steps light up as the run goes:
    1. **Pause the old module** - its crons, hooks and buttons stop, so nothing changes during the move.
-   2. **Back up** - its tables and every WHMCS row the move changes; kept 14 days.
+   2. **Back up** - its tables and every WHMCS row the move changes; kept 14 days. You do not need to make a backup yourself.
    3. **Move services** - products, orders and subscriptions.
    4. **Switch and check** - orders placed meanwhile are added, then every service is checked.
    5. **Turn off the old module** - its tables stay, so you can roll back.
-5. Read the result: how many services were checked, and anything not migrated, with the reason. The cron lines to change on your server are shown as **One thing left**.
+5. Read the result: how many services were checked, and anything not migrated, with the reason. If your server needs a cron line, the page shows it as **One thing left**. Otherwise it says **Cron jobs: nothing to add**.
 
 ### While it runs
 
@@ -71,21 +71,26 @@ A run either completes or is undone. Failed services are tried once more; if any
 
 ## After the migration: what to check
 
-1. **Cron lines.** The page lists the legacy lines to remove and the module line that must exist.
+1. **Cron lines.** The page says whether to add the module's line. The legacy module's cron scripts stop by themselves once no service is left on it, so you can remove their lines at any time after that. If some services stayed on the legacy module, keep its lines.
 2. **Legacy addon.** If it was not deactivated, do it under **System Settings > Addon Modules**.
 3. **A few services.** Open two or three migrated services and check the [Admin Service Tab](Admin-Service-Tab): order ID, status, validation, and the "Migrated" mark.
 4. **Pricing.** Check the migrated products on [Pricing](Pricing).
 5. **Settings.** Review [SSL Renewals](Settings-SSL-Renewals) and [Automated SSL](Settings-Automated-SSL).
 6. **E-mails.** Check the copied texts on [Email Templates](Email-Templates).
-7. **Legacy files.** They are not deleted. Keep them until the backups expire, in case you roll back.
+7. **Legacy files.** They are not deleted. Keep them as long as you may want to roll back.
 
 ## How to roll back
 
-As long as the backups exist (14 days by default): open **More > Migration**, click **Roll back this migration** in the run and confirm.
+Open **More > Migration**, click **Roll back this migration** in the run and confirm. This works while both are true:
 
-Products, orders and settings are restored and the legacy addon is reactivated. Services sold on the GoGetSSL Module since the migration are kept. If the legacy files are gone, the data is restored but the legacy module cannot run: the page warns about this.
+- the backups exist (14 days by default);
+- the module has taken no new order or renewal since the migration. The legacy module would not know these paid certificates, so the page then shows the reason instead of the button.
 
-**Backups:** kept for 14 days, then removed automatically (the dashboard shows the date). **Keep backups 14 more days** extends them, **Delete backups now** removes them (no rollback afterwards), **Download migration log (CSV)** gives the full log.
+> **Tip** Check a few migrated services right after the migration. Once the first new order or renewal arrives, you cannot go back.
+
+Products, orders and settings are restored and the legacy addon is reactivated. If the legacy files are gone, the data is restored but the legacy module cannot run: the page warns about this.
+
+**Backups:** kept for 14 days, then removed automatically (the dashboard shows the date). **Keep backups 14 more days** extends them (a new order or renewal still ends the rollback), **Delete backups now** removes them (no rollback afterwards), **Download migration log (CSV)** gives the full log.
 
 ## Migrate later or not at all
 

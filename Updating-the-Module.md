@@ -57,17 +57,19 @@ The page shows the exact address and the error. Until it is fixed, update from t
    - **Install, upgrade and check** - the module folders are swapped by renaming (never by copying), the database is upgraded, and every PHP file and the module start are checked in a separate request.
 5. The page says "The module was updated to version X". The administrators also get an e-mail, and the update is written to the activity log.
 
-The module stays usable until the last step, which takes a few seconds. Scheduled jobs pause during the swap.
+The module stays usable until the last step, which takes a few seconds. The module's scheduled jobs and an update never run at the same time. If the database upgrade takes longer, the update waits for it. A failed update is undone and written to the activity log.
 
 ## How to roll back
 
-Under **Previous version**, click **Roll back to X** and confirm. The files of the previous version are put back; settings and data stay as they are. A rollback is not offered when the newer version changed the database in a way the older one cannot work with.
+Under **Previous version**, click **Roll back to X** and confirm. The files of the previous version are put back and checked like after an update; settings and data stay as they are. A rollback is not offered when the newer version changed the database in a way the older one cannot work with.
+
+> **Watch out** - Version 2.15.0 cannot go back to a version before 2.15.0: the rollback is undone and 2.15.0 stays. Update to 2.15.1 first, then roll back.
 
 ## Manual update
 
 Use it when the page says an automatic update is not possible.
 
-1. Download the ZIP from the link on the Module update page, or from the [releases](https://github.com/gogetssl/whmcs/releases) (current: [GoGetSSL_Module_2.13.0.zip](https://ggssl.com/cdn/releases/ggsmodule/GoGetSSL_Module_2.13.0.zip)).
+1. Download the ZIP from the link on the Module update page, or from the [releases](https://github.com/gogetssl/whmcs/releases) (current: [GoGetSSL_Module_2.15.1.zip](https://ggssl.com/cdn/releases/ggsmodule/GoGetSSL_Module_2.15.1.zip)).
 2. Make a backup of `modules/addons/GGSModule` and `modules/servers/GGSModule`, including your `overrides` folders.
 3. Upload the new `modules/addons/GGSModule` and `modules/servers/GGSModule` over the old ones.
 4. Put your `overrides` folders back if they were replaced.

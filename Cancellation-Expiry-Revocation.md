@@ -11,7 +11,7 @@ Every order ends at some point: the client cancels, you terminate an unpaid serv
 
 | Who | How |
 |-----|-----|
-| Client | **Cancel Certificate** on the service page. The dialog warns that an issued certificate stops working and cannot be used again. |
+| Client | **Cancel Certificate** on the service page. The dialog warns that an issued certificate stops working and cannot be used again. With **Clients Cancel Certificates At Once** off in [Settings > General](Settings-General), the button opens the WHMCS cancellation request instead, and the order is cancelled when the service is terminated. |
 | Admin | **Cancel Order** in the module buttons of the service (see [Admin Service Tab](Admin-Service-Tab)). |
 | WHMCS termination | Terminating the service (by hand or by WHMCS's **Terminate after X days**) cancels the order at GoGetSSL when **Cancel Vendor Order On Terminate** is on. |
 
